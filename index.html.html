@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQA GCSE Spanish (8692) — General Conversation Studio v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafd;
+    --surface: #ffffff;
+    --surface-2: #f0f4f9;
+    --surface-3: #e8eef6;
+    --border: #dde3ea;
+    --text: #1f1f1f;
+    --text-muted: #5f6368;
+    --accent: #1a73e8;
+    --accent-grad: linear-gradient(135deg, #4285f4 0%, #9b72cb 50%, #d96570 100%);
+    --accent-soft: #e8f0fe;
+    --success: #137333;
+    --success-bg: #e6f4ea;
+    --success-border: #ceead6;
+    --warning: #b06000;
+    --warning-bg: #fef7e0;
+    --danger: #c5221f;
+    --danger-bg: #fce8e6;
+    --purple: #7627bb;
+    --purple-bg: #f3e8fd;
+    --gold: #f9ab00;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 3px rgba(60,64,67,0.12), 0 4px 12px rgba(60,64,67,0.06);
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+
+  /* Header & Gamification Bar */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-orb {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 3px 10px rgba(66,133,244,0.3);
+  }
+  .brand-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .hud-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .username-input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    width: 115px;
+    outline: none;
+  }
+  .username-input::placeholder { color: var(--text-muted); font-weight: 500; }
+
+  .xp-pill {
+    background: linear-gradient(135deg, #e8f0fe, #f3e8fd);
+    border-color: #d2e3fc;
+    color: #1967d2;
+  }
+  .xp-bar-wrap {
+    width: 64px;
+    height: 6px;
+    background: rgba(25,103,210,0.15);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .xp-bar-fill {
+    height: 100%;
+    background: var(--accent-grad);
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timer-pill.running {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success);
+  }
+  .timer-pill.low {
+    background: var(--danger-bg);
+    border-color: #f6aea9;
+    color: var(--danger);
+    animation: pulse-soft 1.2s infinite;
+  }
+  .timer-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1120px;
+    margin: 20px auto 0;
+    padding: 0 18px;
+  }
+
+  /* Primary Theme Navigation Tabs */
+  .theme-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .theme-tab {
+    flex: 1 1 180px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .theme-tab:hover {
+    border-color: #a8c7fa;
+    background: #fcfdff;
+  }
+  .theme-tab.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 4px 12px rgba(26,115,232,0.12);
+  }
+  .theme-tab.guide-tab.active {
+    border-color: var(--purple);
+    background: var(--purple-bg);
+  }
+  .theme-tab-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .theme-tab.active .theme-tab-label { color: var(--accent); }
+  .theme-tab.guide-tab.active .theme-tab-label { color: var(--purple); }
+  .theme-tab-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* Subtheme Pills */
+  .subtheme-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: var(--surface);
+    padding: 8px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .subtheme-tab {
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+  }
+  .subtheme-tab:hover { background: var(--surface-2); color: var(--text); }
+  .subtheme-tab.active {
+    background: var(--text);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* Main Practice Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Question Card */
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+  .q-select {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    max-width: 260px;
+  }
+
+  .question-text {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .question-en {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  /* Control Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.16s ease;
+    user-select: none;
+  }
+  .btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(26,115,232,0.25);
+  }
+  .btn-primary:hover { background: #1557b0; }
+
+  .btn-record {
+    background: #137333;
+    border-color: #137333;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(19,115,51,0.22);
+  }
+  .btn-record:hover { background: #0d5626; }
+  .btn-record.recording {
+    background: var(--danger);
+    border-color: var(--danger);
+    animation: pulse-soft 1.1s infinite;
+  }
+
+  .btn-lifeline-1 { background: #fef7e0; border-color: #fde293; color: #9a5b00; }
+  .btn-lifeline-1:hover { background: #feefc3; }
+  .btn-lifeline-2 { background: #e8f0fe; border-color: #c2e7ff; color: #1967d2; }
+  .btn-lifeline-2:hover { background: #d2e3fc; }
+  .btn-lifeline-3 { background: #f3e8fd; border-color: #e9d2fd; color: #7627bb; }
+  .btn-lifeline-3:hover { background: #e9d2fd; }
+
+  /* Transcript / Answer Area */
+  .answer-box-wrap {
+    margin-top: 8px;
+  }
+  .status-line {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  textarea.answer-box {
+    width: 100%;
+    min-height: 112px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 15.5px;
+    color: var(--text);
+    background: var(--bg);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea.answer-box:focus {
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  .eval-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  /* Lifelines & Evaluation Panels */
+  .reveal-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    display: none;
+    animation: slideDown 0.22s ease;
+  }
+  .reveal-box.visible { display: block; }
+  .reveal-hint { background: var(--warning-bg); border: 1px solid #fde293; color: #5f3700; }
+  .reveal-friend { background: var(--accent-soft); border: 1px solid #c2e7ff; color: #0b3c7d; }
+  .reveal-sos { background: var(--purple-bg); border: 1px solid #e9d2fd; color: #3c096c; }
+  .reveal-eval { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+
+  .reveal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  /* Right Column: 10-Item Grade 9 Checklist & Badges */
+  .checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .checklist-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .checklist-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .tracker-grid { grid-template-columns: 1fr; }
+  }
+
+  .tracker-item {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .tracker-item.unlocked {
+    background: var(--success-bg);
+    border-color: #81c995;
+    color: #0d5626;
+  }
+  .tracker-item.dazzle {
+    animation: dazzlePop 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 0 4px rgba(52, 168, 83, 0.28), 0 8px 20px rgba(52, 168, 83, 0.25);
+  }
+  .tracker-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .tracker-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .tracker-ex {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .tracker-item.unlocked .tracker-ex { color: #1e6e38; }
+  .tracker-count {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    min-width: 30px;
+    text-align: center;
+  }
+  .tracker-item.unlocked .tracker-count {
+    background: #137333;
+    color: #fff;
+    border-color: #137333;
+  }
+
+  /* Badges Section */
+  .badges-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .badges-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .badge-chip {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    opacity: 0.55;
+    transition: all 0.3s ease;
+  }
+  .badge-chip.earned {
+    opacity: 1;
+    background: linear-gradient(135deg, #fef7e0, #fde293);
+    border-color: #f9ab00;
+    color: #6d4100;
+    box-shadow: 0 2px 8px rgba(249, 171, 0, 0.22);
+  }
+
+  /* Exam Guide Tab View */
+  .guide-section {
+    display: none;
+  }
+  .guide-section.active {
+    display: block;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .guide-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+  .guide-card ul {
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .guide-card li { margin-bottom: 7px; }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #1f1f1f;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 100;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @keyframes pulse-soft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes dazzlePop {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.06); background: #ceead6; }
+    60% { transform: scale(0.98); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-orb">✦</div>
+      <div>
+        <div class="brand-title">AQA GCSE Spanish (8692)</div>
+        <div class="brand-sub">General Conversation Studio • Higher Tier</div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-pill" title="Enter your student name for your PDF report">
+        <span>👤</span>
+        <input type="text" id="usernameInput" class="username-input" placeholder="Your Username..." maxlength="24">
+      </div>
+
+      <div class="hud-pill xp-pill">
+        <span id="levelBadge">Lvl 1 • Principiante</span>
+        <span id="xpText">0 XP</span>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+      </div>
+
+      <div class="hud-pill timer-pill" id="timerPill" title="AQA Higher General Conversation: 7 minutes">
+        <span>⏱️</span>
+        <span id="timerDisplay">07:00</span>
+        <button class="timer-btn" id="timerToggleBtn" onclick="toggleTimer()">Start</button>
+        <button class="timer-btn" onclick="resetTimer()">↺</button>
+      </div>
+
+      <button class="btn" style="padding: 7px 12px; font-size: 13px;" onclick="downloadPDFReport()">
+        📄 PDF Report
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Theme Tabs -->
+  <nav class="theme-tabs" id="themeTabs">
+    <button class="theme-tab active" data-theme="0" onclick="selectTheme(0)">
+      <span class="theme-tab-label">Theme 1</span>
+      <span class="theme-tab-title">People & Lifestyle</span>
+    </button>
+    <button class="theme-tab" data-theme="1" onclick="selectTheme(1)">
+      <span class="theme-tab-label">Theme 2</span>
+      <span class="theme-tab-title">Popular Culture</span>
+    </button>
+    <button class="theme-tab" data-theme="2" onclick="selectTheme(2)">
+      <span class="theme-tab-label">Theme 3</span>
+      <span class="theme-tab-title">Communication & World</span>
+    </button>
+    <button class="theme-tab guide-tab" data-theme="guide" onclick="selectTheme('guide')">
+      <span class="theme-tab-label">Exam Strategy</span>
+      <span class="theme-tab-title">🎓 How the Exam Works</span>
+    </button>
+  </nav>
+
+  <!-- Practice Workspace -->
+  <div id="practiceView">
+    <div class="subtheme-tabs" id="subthemeTabs"></div>
+
+    <div class="workspace">
+      <!-- Left: Question & Interaction -->
+      <section class="card">
+        <div class="q-meta">
+          <span class="q-badge" id="qCounter">Question 1 of 12</span>
+          <select class="q-select" id="qJumpSelect" onchange="jumpToQuestion(this.value)"></select>
+        </div>
+
+        <div class="question-text" id="questionEs">¿Cómo es tu familia y cuántas personas hay en tu casa?</div>
+        <div class="question-en" id="questionEn">What is your family like and how many people are in your house?</div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="speakQuestion()">🔊 Hear Question</button>
+          <button class="btn btn-record" id="recordBtn" onclick="toggleRecording()">🎤 Speak Answer</button>
+          <button class="btn" onclick="speakUserAnswer()">🗣️ Hear My Answer</button>
+          <button class="btn" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+
+        <div class="answer-box-wrap">
+          <div class="status-line">
+            <span id="micStatus">Ready — tap "Speak Answer" or type in Spanish below</span>
+            <span id="clauseCountTag">0 clauses detected</span>
+          </div>
+          <textarea id="answerInput" class="answer-box" placeholder="Tu respuesta en español aparecerá aquí cuando hables (o puedes escribirla directamente)..." oninput="liveAnalyze()"></textarea>
+        </div>
+
+        <div class="eval-actions">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-lifeline-1" onclick="showHint()">💡 Hint</button>
+            <button class="btn btn-lifeline-2" onclick="showPhoneAFriend()">📞 Phone a Friend</button>
+            <button class="btn btn-lifeline-3" onclick="showSOS()">🆘 SOS Model Answer</button>
+          </div>
+          <button class="btn btn-primary" onclick="evaluateAnswer()">✨ Evaluate Answer (+XP)</button>
+        </div>
+
+        <!-- Hint Box -->
+        <div class="reveal-box reveal-hint" id="hintBox">
+          <div class="reveal-header">
+            <span>💡 Quick Spanish Starters</span>
+            <button class="timer-btn" onclick="speakText(currentQ().hintSpeech)">🔊 Listen</button>
+          </div>
+          <div id="hintContent"></div>
+        </div>
+
+        <!-- Phone a Friend Box -->
+        <div class="reveal-box reveal-friend" id="friendBox">
+          <div class="reveal-header">
+            <span>📞 Phone a Friend — Grade 9 Building Blocks</span>
+            <button class="timer-btn" onclick="speakText(currentQ().friendSpeech)">🔊 Listen</button>
+          </div>
+          <div id="friendContent"></div>
+        </div>
+
+        <!-- SOS Model Answer Box -->
+        <div class="reveal-box reveal-sos" id="sosBox">
+          <div class="reveal-header">
+            <span>🆘 Grade 9 Model Answer (3+ Clauses)</span>
+            <button class="timer-btn" onclick="speakText(currentQ().model)">🔊 Replay Model</button>
+          </div>
+          <div id="sosContent" style="font-size: 15px; font-weight: 600; line-height: 1.55;"></div>
+        </div>
+
+        <!-- Evaluation Feedback Box -->
+        <div class="reveal-box reveal-eval" id="evalBox">
+          <div class="reveal-header">
+            <span>📊 Examiner Feedback & Mark Scheme Check</span>
+            <span id="evalScoreBadge" style="color: var(--accent);"></span>
+          </div>
+          <div id="evalContent"></div>
+        </div>
+      </section>
+
+      <!-- Right: 10-Item Grammar & Complexity Tracker + Badges -->
+      <aside class="card">
+        <div class="checklist-header">
+          <div class="checklist-title">⚡ Grade 9 Grammar & Skill Matrix</div>
+          <span class="q-badge" id="matrixProgress">0 / 10</span>
+        </div>
+        <div class="checklist-sub">
+          Use these 10 AQA 8692 structures across your answers. Each item pings and dazzles when detected!
+        </div>
+
+        <div class="tracker-grid" id="trackerGrid"></div>
+
+        <div class="badges-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:14px; font-weight:800;">🏆 Unlocked Badges</span>
+            <button class="timer-btn" onclick="resetSessionStats()">Reset Session</button>
+          </div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Exam Guide View -->
+  <section id="guideView" class="guide-section">
+    <div class="card" style="margin-bottom: 16px; background: linear-gradient(135deg, #ffffff 0%, #f3e8fd 100%);">
+      <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">🎓 AQA GCSE Spanish (8692) — Speaking Exam Blueprint</h2>
+      <p style="color: var(--text-muted); font-size: 14.5px;">
+        The Speaking exam is worth <strong>25% of your total GCSE grade</strong> (50 marks total). At Higher Tier, the test lasts <strong>10–12 minutes</strong> plus 15 minutes of supervised preparation time.
+      </p>
+    </div>
+
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>1️⃣ Exam Structure (50 Marks)</h3>
+        <ul>
+          <li><strong>Role-Play (10 marks):</strong> ~1–1.5 mins. Transactional task with 5 bullet points (including one unpredictable question <code>!</code>). Keep answers clear and accurate.</li>
+          <li><strong>Reading Aloud & Short Conversation (15 marks):</strong> ~2–2.5 mins. Read a short Spanish text aloud with clear pronunciation, followed by 4 unprepared follow-up questions.</li>
+          <li><strong>Photo Card & General Conversation (25 marks):</strong> ~6–7 mins total at Higher Tier (~1.5 mins on the two photos + ~5–5.5 mins on the General Conversation across two themes).</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h3>2️⃣ General Conversation Top-Band Criteria</h3>
+        <ul>
+          <li><strong>Develop Every Reply:</strong> Aim for at least <strong>3 clauses and verbs</strong> per answer. Never give one-word or single-sentence replies.</li>
+          <li><strong>Three Time Frames:</strong> Consistently refer to <strong>past, present, and future</strong> events with accurate verb endings.</li>
+          <li><strong>Justified Opinions:</strong> Always pair an opinion (<em>opino que, me fascina</em>) with a reason (<em>puesto que, dado que, ya que</em>).</li>
+          <li><strong>Mandatory Question:</strong> You <strong>must ask the examiner a question</strong> during the conversation to avoid an automatic mark deduction!</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h3>3️⃣ Grade 9 Grammatical Checklist</h3>
+        <ul>
+          <li><strong>Present Subjunctive:</strong> <em>Es imprescindible que cuidemos... / Cuando tenga...</em></li>
+          <li><strong>Imperfect & Preterite Contrast:</strong> <em>Cuando era niño practicaba... pero ayer fui...</em></li>
+          <li><strong>Conditional & Future:</strong> <em>Me encantaría viajar... / En el futuro invertiré...</em></li>
+          <li><strong>Advanced Idioms:</strong> <em>Acabo de ver...</em> (just did), <em>Llevo tres años estudiando...</em> (have been doing), <em>Se puede decir que...</em> (impersonal se).</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h3>4️⃣ Exam-Day Strategy & Spontaneity</h3>
+        <ul>
+          <li><strong>Buy Thinking Time Naturally:</strong> Use authentic fillers like <em>Pues, a ver...</em>, <em>Es una buena pregunta...</em>, or <em>La verdad es que...</em> instead of silent pauses.</li>
+          <li><strong>Don't Fear Mistakes:</strong> Top marks require communication and complex attempts, not 100% perfection. Self-correct smoothly with <em>es decir</em> or <em>perdón</em>.</li>
+          <li><strong>Don't Forget Your Question:</strong> Have two natural questions ready for the examiner, e.g., <em>¿Y usted, qué opina sobre este tema?</em> or <em>¿Adónde le gusta viajar?</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+// 1. FULL 100-QUESTION & GRADE 9 MODEL DATASET
+// ==========================================
+const CURRICULUM = [
+  {
+    theme: "Theme 1: People and lifestyle",
+    subthemes: [
+      {
+        name: "1.1 Identity & Relationships",
+        questions: [
+          {
+            es: "¿Cómo es tu familia y cuántas personas hay en tu casa?",
+            en: "What is your family like and how many people are in your house?",
+            hint: "En mi familia somos [número]... • Nos llevamos bien porque... • Reina un ambiente...",
+            friend: "Use 'aunque' for contrast + a rich adjective: 'Aunque somos distintos, siempre reina un ambiente armonioso porque nos respetamos mutuamente.'",
+            model: "En mi familia somos cinco personas muy unidas, y aunque tenemos personalidades bastante distintas, siempre reina un ambiente armonioso en casa porque nos respetamos mutuamente."
+          },
+          {
+            es: "¿Te llevas bien con tus padres y tus hermanos? ¿Por qué?",
+            en: "Do you get on well with your parents and siblings? Why?",
+            hint: "Me llevo fenomenal con... • Puesto que... • Compartimos una pasión por...",
+            friend: "Upgrade 'porque' to 'puesto que' and add a relative clause with 'que': '...compartimos una pasión por el arte que fortalece nuestro vínculo.'",
+            model: "Me llevo fenomenal con mis padres y mi hermana menor, puesto que nos comunicamos abiertamente y compartimos una pasión por el arte y la lectura que fortalece nuestro vínculo cada día."
+          },
+          {
+            es: "¿Cómo es tu mejor amigo o mejor amiga físicamente y de carácter?",
+            en: "What is your best friend like physically and in personality?",
+            hint: "Mi mejor amiga es... • Tiene el pelo... • Lo que más admiro es que...",
+            friend: "Use 'lo que más admiro es que...' followed by advanced personality adjectives like 'empática', 'leal', and 'serena'.",
+            model: "Mi mejor amiga es alta, tiene el pelo rizado y una sonrisa contagiosa, pero lo que más admiro es que es sumamente empática, leal y siempre mantiene la calma incluso cuando surgen problemas."
+          },
+          {
+            es: "¿Qué cualidades son las más importantes en un buen amigo?",
+            en: "What qualities are most important in a good friend?",
+            hint: "Para mí es fundamental que... • Dado que... • La confianza mutua...",
+            friend: "Trigger the present subjunctive! 'Es fundamental que un buen amigo sea sincero y optimista...'",
+            model: "Para mí, es fundamental que un buen amigo sea sincero, generoso y optimista, dado que la confianza mutua permite que una amistad perdure a pesar de las dificultades."
+          },
+          {
+            es: "¿Qué hiciste recientemente con tu familia o tus amigos?",
+            en: "What did you do recently with your family or friends?",
+            hint: "El domingo pasado fuimos a... • Luego cenamos... • Donde charlamos...",
+            friend: "Combine two preterite verbs ('fuimos', 'cenamos') with a 'donde' clause ('donde charlamos animadamente').",
+            model: "El domingo pasado fuimos a una exposición de pintura contemporánea en el centro y luego cenamos juntos en un restaurante acogedor, donde charlamos animadamente durante horas."
+          },
+          {
+            es: "¿Prefieres pasar tiempo con tu familia o con tus amigos? ¿Por qué?",
+            en: "Do you prefer spending time with your family or friends? Why?",
+            hint: "Disfruto de ambas compañías... • Mientras que mi familia... • Mis amigos me inspiran...",
+            friend: "Use 'mientras' (whereas) to balance both sides thoughtfully: 'Mientras mi familia me aporta estabilidad, mis amigos me inspiran...'",
+            model: "Disfruto enormemente de ambas compañías porque mientras mi familia me aporta estabilidad y sabiduría, mis amigos me inspiran con nuevas ideas y comparten mis inquietudes culturales."
+          },
+          {
+            es: "¿Te gustaría casarte o tener hijos en el futuro?",
+            en: "Would you like to get married or have children in the future?",
+            hint: "En el futuro me encantaría... • Cuando haya alcanzado... • Considero que...",
+            friend: "Pair conditional ('me encantaría') with a future time clause and opinion ('ya que considero que...').",
+            model: "En el futuro me encantaría formar una familia propia cuando haya alcanzado cierta estabilidad profesional, ya que considero que educar a los hijos con valores solidarios es una experiencia enriquecedora."
+          },
+          {
+            es: "¿Cómo celebraste tu último cumpleaños?",
+            en: "How did you celebrate your last birthday?",
+            hint: "Para mi último cumpleaños organicé... • Tocamos música... • Degustamos platos...",
+            friend: "Use preterite + pluperfect ('habíamos preparado') to impress the examiner with multi-tense control.",
+            model: "Para mi último cumpleaños organicé una velada íntima en el jardín con mis seres queridos, donde tocamos música acústica y degustamos platos caseros que habíamos preparado entre todos."
+          },
+          {
+            es: "¿Discutes mucho con tu familia? ¿Sobre qué discutís?",
+            en: "Do you argue a lot with your family? What do you argue about?",
+            hint: "Rara vez discutimos... • Aunque a veces debatimos... • Lo cual resulta...",
+            friend: "Use 'acabar de + infinitive' ('libros que acabamos de leer') and 'lo cual' (which) to connect ideas smoothly.",
+            model: "Rara vez discutimos en casa, aunque a veces debatimos apasionadamente sobre temas de actualidad o libros que acabamos de leer, lo cual siempre resulta muy estimulante intelectualmente."
+          },
+          {
+            es: "¿Qué haces normalmente para ayudar en casa?",
+            en: "What do you normally do to help at home?",
+            hint: "Suelo encargarme de... • Mantener ordenadas... • Creo firmemente que...",
+            friend: "Use 'soler + infinitive' ('suelo encargarme de') + 'pues creo firmemente que...'",
+            model: "Suelo encargarme de preparar la cena dos veces por semana y mantener ordenadas las zonas comunes, pues creo firmemente que la convivencia funciona mejor cuando todos colaboramos equitativamente."
+          },
+          {
+            es: "¿Cómo describirías tu propia personalidad?",
+            en: "How would you describe your own personality?",
+            hint: "Me considero una persona... • A quien le fascina... • Contribuir positivamente...",
+            friend: "Use 'a quien le fascina...' (whom it fascinates) and sophisticated adjectives like 'serena' and 'profundamente curiosa'.",
+            model: "Me considero una persona sociable, serena y profundamente curiosa, a quien le fascina aprender cosas nuevas y contribuir positivamente al bienestar de quienes me rodean."
+          },
+          {
+            es: "¿Quién es tu modelo a seguir en tu familia o tu comunidad y por qué?",
+            en: "Who is your role model in your family or community and why?",
+            hint: "Mi abuela es mi mayor inspiración... • Dedicó toda su vida a... • Sigue manteniendo...",
+            friend: "Combine preterite ('dedicó') with 'seguir + gerund' ('sigue manteniendo una actitud luminosa').",
+            model: "Mi abuela es mi mayor inspiración porque dedicó toda su vida a la enseñanza voluntaria y sigue manteniendo una actitud luminosa y altruista frente a cualquier obstáculo."
+          }
+        ]
+      },
+      {
+        name: "1.2 Healthy Living & Lifestyle",
+        questions: [
+          {
+            es: "¿Qué haces normalmente para mantenerte en forma y llevar una vida sana?",
+            en: "What do you normally do to keep fit and lead a healthy life?",
+            hint: "Llevo varios años practicando... • No solo fortalece... • Sino que también...",
+            friend: "Use 'llevar + time + gerund' ('Llevo varios años practicando') + 'no solo... sino que también...'.",
+            model: "Llevo varios años practicando natación y yoga con regularidad, lo cual no solo fortalece mi cuerpo, sino que también me ayuda a cultivar la claridad mental y el equilibrio emocional."
+          },
+          {
+            es: "¿Qué sueles desayunar, almorzar y cenar durante la semana?",
+            en: "What do you usually have for breakfast, lunch and dinner during the week?",
+            hint: "Normalmente desayuno... • Almuerzo platos mediterráneos... • Ceno algo ligero para...",
+            friend: "Structure across three meals using 'soler + infinitive' and 'para + infinitive' ('para descansar profundamente').",
+            model: "Normalmente desayuno fruta fresca con avena, almuerzo platos mediterráneos ricos en verduras y legumbres, y ceno algo ligero para descansar profundamente durante toda la noche."
+          },
+          {
+            es: "¿Crees que tu dieta es equilibrada o deberías cambiar algo?",
+            en: "Do you think your diet is balanced or should you change anything?",
+            hint: "Considero que mi alimentación es... • Aunque intento reducir... • Para tener más energía...",
+            friend: "Show nuance with 'aunque' + adverb 'gradualmente' + 'a lo largo del día'.",
+            model: "Considero que mi alimentación es bastante nutritiva y variada, aunque intento reducir gradualmente el consumo de azúcar refinado para tener aún más energía a lo largo del día."
+          },
+          {
+            es: "¿Con qué frecuencia haces ejercicio o practicas algún deporte?",
+            en: "How often do you exercise or play a sport?",
+            hint: "Hago ejercicio cuatro veces por semana... • Alternando entre... • Me encanta combinar...",
+            friend: "Use a gerund ('alternando entre...') to link two activities seamlessly in one sentence.",
+            model: "Hago ejercicio unas cuatro veces por semana, alternando entre correr al aire libre y asistir a clases de danza contemporánea, porque me encanta combinar el deporte con la expresión artística."
+          },
+          {
+            es: "¿Qué opinas de la comida rápida y los alimentos ultraprocesados?",
+            en: "What do you think of fast food and ultra-processed foods?",
+            hint: "Pienso que carecen de... • Perjudican la salud... • Por lo que prefiero...",
+            friend: "Use higher-level verbs 'carecer de' (lack) and 'perjudicar' (harm) + 'por lo que' (therefore).",
+            model: "Pienso que los alimentos ultraprocesados carecen de valor nutricional y perjudican la salud a largo plazo, por lo que prefiero cocinar con ingredientes frescos y de temporada siempre que puedo."
+          },
+          {
+            es: "¿Qué hiciste ayer o el fin de semana pasado para cuidar tu salud?",
+            en: "What did you do yesterday or last weekend to look after your health?",
+            hint: "Ayer di un largo paseo... • Luego preparé... • Lo que me hizo sentir...",
+            friend: "Use preterite ('di', 'preparé') + 'lo que me hizo sentir renovado' (which made me feel refreshed).",
+            model: "Ayer di un largo paseo por el parque botánico al atardecer y luego preparé una ensalada colorida con aguacate y semillas, lo que me hizo sentir renovado y lleno de vitalidad."
+          },
+          {
+            es: "¿Cuáles son los peligros de fumar, beber alcohol o tomar drogas?",
+            en: "What are the dangers of smoking, drinking alcohol or taking drugs?",
+            hint: "Estas sustancias dañan... • Además crean dependencias... • Limitan el potencial...",
+            friend: "Use 'tanto... como...' (both... and...) and a relative clause with 'que' to explain consequences.",
+            model: "Estas sustancias dañan gravemente tanto el sistema nervioso como los órganos vitales, y además crean dependencias que limitan la libertad personal y el potencial de los jóvenes."
+          },
+          {
+            es: "¿Cómo podemos reducir el estrés y cuidar nuestra salud mental?",
+            en: "How can we reduce stress and look after our mental health?",
+            hint: "Es imprescindible que dediquemos... • Desconectar de las pantallas... • Disfrutar de actividades...",
+            friend: "Trigger the subjunctive with 'Es imprescindible que dediquemos tiempo cada día a...'",
+            model: "Es imprescindible que dediquemos tiempo cada día a desconectar de las pantallas, practicar la meditación o disfrutar de actividades creativas como pintar y escribir en un diario."
+          },
+          {
+            es: "¿Duermes lo suficiente cada noche o te acuestas demasiado tarde?",
+            en: "Do you sleep enough each night or do you go to bed too late?",
+            hint: "Procuro acostarme antes de... • Leer un capítulo... • Ya que dormir ocho horas...",
+            friend: "Use reflexive 'acostarme' + infinitive as a noun ('ya que dormir ocho horas mejora notablemente...').",
+            model: "Procuro acostarme antes de las once y leer un capítulo de una novela antes de apagar la luz, ya que dormir ocho horas diarias mejora notablemente mi concentración y mi buen humor."
+          },
+          {
+            es: "¿Qué cambiarías en tu estilo de vida en el futuro para estar más sano?",
+            en: "What would you change in your lifestyle in the future to be healthier?",
+            hint: "Si tuviera más tiempo libre... • Me gustaría aprender a... • Para consumir productos...",
+            friend: "Use an 'if' clause with imperfect subjunctive + conditional: 'Si tuviera más tiempo libre, me gustaría...'",
+            model: "Si tuviera más tiempo libre, me gustaría aprender a cultivar mis propias hortalizas en un huerto urbano para consumir productos totalmente ecológicos y conectar más con la naturaleza."
+          },
+          {
+            es: "¿Prefieres cocinar en casa o comer en restaurantes? ¿Por qué?",
+            en: "Do you prefer cooking at home or eating in restaurants? Why?",
+            hint: "Prefiero cocinar en casa porque... • Me permite experimentar... • De vez en cuando...",
+            friend: "Balance your preference with 'aunque de vez en cuando disfruto probando gastronomía internacional'.",
+            model: "Prefiero cocinar en casa porque me permite experimentar con recetas saludables y compartir un momento creativo con mi familia, aunque de vez en cuando disfruto probando gastronomía internacional."
+          },
+          {
+            es: "¿Qué consejo le darías a un amigo que quiere llevar una vida más activa?",
+            en: "What advice would you give to a friend who wants to lead a more active life?",
+            hint: "Le recomendaría que empezara... • Eligiendo una actividad... • Puesto que la constancia...",
+            friend: "Use conditional + subjunctive ('Le recomendaría que empezara...') + gerund ('eligiendo').",
+            model: "Le recomendaría que empezara poco a poco eligiendo una actividad que realmente le apasione, puesto que la constancia surge de forma natural cuando disfrutamos del proceso."
+          }
+        ]
+      },
+      {
+        name: "1.3 Education & Work",
+        questions: [
+          {
+            es: "¿Cómo es tu instituto y qué instalaciones tiene?",
+            en: "What is your school like and what facilities does it have?",
+            hint: "Mi instituto es un centro moderno... • Cuenta con... • Donde desarrollamos...",
+            friend: "Use 'contar con' (to have/boast) + 'donde' to describe what students do in those spaces.",
+            model: "Mi instituto es un centro moderno y acogedor que cuenta con una biblioteca luminosa, laboratorios bien equipados y un estudio de arte donde desarrollamos nuestros proyectos creativos."
+          },
+          {
+            es: "¿Cuál es tu asignatura favorita y por qué te gusta tanto?",
+            en: "What is your favourite subject and why do you like it so much?",
+            hint: "Mi asignatura favorita es... • Dado que nos permite... • Obras maestras que...",
+            friend: "Use 'dado que' (given that) + 'seguir + gerund' ('obras que siguen emocionándonos').",
+            model: "Mi asignatura favorita es la historia del arte, dado que nos permite comprender la evolución del pensamiento humano a través de obras maestras que siguen emocionándonos hoy en día."
+          },
+          {
+            es: "¿Qué asignaturas te resultan más difíciles o aburridas?",
+            en: "Which subjects do you find most difficult or boring?",
+            hint: "A veces me resultan exigentes... • Pero me esfuerzo con paciencia... • Porque sé que...",
+            friend: "Use 'me resultan' instead of 'son' and show an optimistic, resilient mindset with 'pero me esfuerzo con paciencia'.",
+            model: "A veces las matemáticas avanzadas me resultan bastante exigentes, pero me esfuerzo con paciencia porque sé que desarrollan el razonamiento lógico y son útiles en cualquier ámbito."
+          },
+          {
+            es: "¿Qué opinas de las normas de tu instituto y del uniforme escolar?",
+            en: "What do you think of your school rules and school uniform?",
+            hint: "Creo que las normas son razonables... • Garantizan un ambiente... • Aunque opino que...",
+            friend: "Contrast present ('garantizan') with conditional ('fomentaría') after 'aunque opino que'.",
+            model: "Creo que las normas son razonables porque garantizan un ambiente de respeto y convivencia, aunque opino que un código de vestimenta más flexible fomentaría mejor la expresión individual."
+          },
+          {
+            es: "¿Cómo era tu escuela primaria en comparación con tu instituto actual?",
+            en: "What was your primary school like compared to your current secondary school?",
+            hint: "Cuando iba a la escuela primaria... • El ambiente era... • Mientras que ahora...",
+            friend: "Contrast imperfect tense ('iba', 'era') with present tense ('disfrutamos', 'participamos').",
+            model: "Cuando iba a la escuela primaria, el ambiente era mucho más pequeño y familiar, mientras que ahora disfrutamos de mayor autonomía académica y participamos en debates mucho más profundos."
+          },
+          {
+            es: "¿Qué hiciste ayer en tus clases?",
+            en: "What did you do yesterday in your classes?",
+            hint: "Ayer analizamos... • Luego debatimos en grupos... • Lo cual fue...",
+            friend: "Use two preterite verbs ('analizamos', 'debatimos') + 'lo cual fue sumamente enriquecedor'.",
+            model: "Ayer analizamos un poema de Federico García Lorca en clase de literatura y luego debatimos en grupos sobre su simbolismo, lo cual fue sumamente enriquecedor."
+          },
+          {
+            es: "¿Has hecho alguna vez prácticas laborales o un trabajo a tiempo parcial?",
+            en: "Have you ever done work experience or a part-time job?",
+            hint: "El verano pasado colaboré... • Donde ayudé a organizar... • Aprendí muchísimo sobre...",
+            friend: "Use preterite narration ('colaboré', 'ayudé', 'aprendí') with 'donde' to connect the setting.",
+            model: "El verano pasado colaboré como voluntario en una galería de arte local, donde ayudé a organizar talleres infantiles y aprendí muchísimo sobre gestión cultural y trabajo en equipo."
+          },
+          {
+            es: "¿Qué te gustaría estudiar o hacer después de terminar los exámenes este verano?",
+            en: "What would you like to study or do after finishing exams this summer?",
+            hint: "En cuanto termine los exámenes... • Planeo viajar... • Antes de comenzar...",
+            friend: "Use 'en cuanto + present subjunctive' ('En cuanto termine los exámenes...') + 'antes de + infinitive'.",
+            model: "En cuanto termine los exámenes, planeo viajar a España para perfeccionar mi fluidez verbal y visitar museos emblemáticos antes de comenzar mis estudios universitarios en otoño."
+          },
+          {
+            es: "¿Prefieres ir a la universidad o empezar a trabajar directamente? ¿Por qué?",
+            en: "Do you prefer going to university or starting work directly? Why?",
+            hint: "Me decanto por... • Porque deseo profundizar... • Aunque también valoro...",
+            friend: "Use the idiomatic verb 'decantarse por' (to opt for) + 'aunque también valoro...'.",
+            model: "Me decanto por ir a la universidad porque deseo profundizar en mis conocimientos humanísticos e investigar, aunque también valoro la experiencia práctica que aporta el mundo laboral."
+          },
+          {
+            es: "¿Cuál es tu trabajo ideal y qué cualidades necesitas para hacerlo?",
+            en: "What is your ideal job and what qualities do you need to do it?",
+            hint: "Mi trabajo ideal sería... • Profesiones para las que... • Se requiere...",
+            friend: "Use conditional ('sería') + impersonal 'se requiere' (is required) with abstract nouns.",
+            model: "Mi trabajo ideal sería ser restaurador de patrimonio histórico o diseñador sostenible, profesiones para las que se requiere una gran sensibilidad estética, paciencia y rigor técnico."
+          },
+          {
+            es: "¿Por qué es importante aprender idiomas extranjeros hoy en día?",
+            en: "Why is it important to learn foreign languages nowadays?",
+            hint: "Aprender idiomas abre puertas... • Fomenta la empatía... • Ya que nos permite...",
+            friend: "Start with an infinitive phrase ('Aprender idiomas abre puertas...') + 'ya que nos permite dialogar...'",
+            model: "Aprender idiomas abre puertas a nuevas culturas y fomenta la empatía global, ya que nos permite dialogar directamente con personas de todo el mundo sin barreras lingüísticas."
+          },
+          {
+            es: "¿Qué ventajas y desventajas tiene trabajar desde casa?",
+            en: "What advantages and disadvantages does working from home have?",
+            hint: "Trabajar desde casa ofrece... • Reduce la contaminación... • Pero puede resultar solitario si...",
+            friend: "Give a balanced two-sided evaluation using 'pero puede resultar solitario si no se mantiene...'.",
+            model: "Trabajar desde casa ofrece flexibilidad horaria y reduce la contaminación por desplazamientos, pero puede resultar solitario si no se mantiene un contacto social activo con los compañeros."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    theme: "Theme 2: Popular culture",
+    subthemes: [
+      {
+        name: "2.1 Free-Time Activities",
+        questions: [
+          {
+            es: "¿Qué te gusta hacer en tu tiempo libre cuando hace buen tiempo?",
+            en: "What do you like doing in your free time when the weather is good?",
+            hint: "Cuando hace sol me encanta... • Salir al campo con... • Quedar con mis amigos...",
+            friend: "Link two infinitive phrases after 'me encanta': 'salir al campo... o quedar con mis amigos...'",
+            model: "Cuando hace sol, me encanta salir al campo con mi cuaderno de bocetos para dibujar paisajes naturales o quedar con mis amigos en el parque para charlar tranquilamente."
+          },
+          {
+            es: "¿Qué haces los fines de semana cuando llueve o hace frío?",
+            en: "What do you do on weekends when it rains or is cold?",
+            hint: "Los días lluviosos suelo... • Escuchando música... • Mientras tomo...",
+            friend: "Stack gerunds ('escuchando', 'tocando', 'sumergiéndome') after 'suelo quedarme en casa'.",
+            model: "Los días lluviosos suelo quedarme en casa escuchando música clásica, tocando el piano o sumergiéndome en una buena novela histórica mientras tomo una infusión caliente."
+          },
+          {
+            es: "¿Qué tipo de música escuchas y quién es tu cantante o grupo favorito?",
+            en: "What type of music do you listen to and who is your favourite singer or band?",
+            hint: "Escucho una gran variedad... • Admiro profundamente a... • Porque sus letras...",
+            friend: "Use 'desde... hasta...' (from... to...) + 'porque sus letras poéticas fusionan...'",
+            model: "Escucho una gran variedad de géneros, desde el jazz hasta el indie acústico, y admiro profundamente a Natalia Lafourcade porque sus letras poéticas fusionan el folclore con sonidos contemporáneos."
+          },
+          {
+            es: "¿Prefieres ver películas en el cine o en casa en plataformas de streaming? ¿Por qué?",
+            en: "Do you prefer watching films at the cinema or at home on streaming platforms? Why?",
+            hint: "Prefiero ir al cine porque... • Crean una experiencia... • Que resulta mucho más...",
+            friend: "Use a comparison ('mucho más inmersiva que ver una película en casa') inside a 'que' clause.",
+            model: "Prefiero ir al cine porque la pantalla grande y el sonido envolvente crean una experiencia artística colectiva que resulta mucho más inmersiva que ver una película en casa."
+          },
+          {
+            es: "¿Cuál es la última película o serie que viste y qué te pareció?",
+            en: "What is the last film or series you watched and what did you think of it?",
+            hint: "Acabo de ver... • Que me conmovió... • Gracias a su fotografía...",
+            friend: "Use 'acabar de + infinitive' ('Acabo de ver') + preterite ('me conmovió profundamente').",
+            model: "Acabo de ver una película independiente sobre la amistad y la superación personal que me conmovió profundamente gracias a su fotografía cuidada y sus diálogos llenos de humanidad."
+          },
+          {
+            es: "¿Te gusta leer libros o revistas? ¿Qué género prefieres?",
+            en: "Do you like reading books or magazines? What genre do you prefer?",
+            hint: "Me apasiona la lectura... • Prefiero las novelas de... • Puesto que estimulan...",
+            friend: "Include 'desde pequeño' (since I was little) + 'puesto que estimulan la imaginación'.",
+            model: "Me apasiona la lectura desde pequeño y prefiero las novelas de realismo mágico, puesto que estimulan la imaginación y transforman lo cotidiano en algo verdaderamente extraordinario."
+          },
+          {
+            es: "¿Qué deporte practicabas cuando eras más joven?",
+            en: "What sport did you used to play when you were younger?",
+            hint: "De niño practicaba... • Disciplinas que me enseñaron... • Desde una edad temprana...",
+            friend: "Combine imperfect ('practicaba') with preterite ('me enseñaron') to show grammatical precision.",
+            model: "De niño practicaba gimnasia artística y natación, disciplinas que me enseñaron la importancia de la perseverancia, la coordinación y el compañerismo desde una edad temprana."
+          },
+          {
+            es: "¿Vas a hacer alguna actividad especial este próximo fin de semana?",
+            en: "Are you going to do any special activity this coming weekend?",
+            hint: "Este sábado voy a asistir a... • Por la tarde visitaremos... • En el casco histórico...",
+            friend: "Use near future ('voy a asistir', 'visitaremos') with rich cultural vocabulary like 'cerámica artesanal'.",
+            model: "Este sábado voy a asistir a un taller de cerámica artesanal con unos amigos y por la tarde visitaremos una feria de libros antiguos en el casco histórico."
+          },
+          {
+            es: "¿Te gusta ir de compras? ¿Prefieres las tiendas físicas o comprar por internet?",
+            en: "Do you like going shopping? Do you prefer physical shops or shopping online?",
+            hint: "Disfruto visitando... • Ya que prefiero apoyar... • Apreciar la calidad...",
+            friend: "Use 'disfrutar + gerund' ('Disfruto visitando librerías independientes') + 'ya que prefiero apoyar...'",
+            model: "Disfruto visitando librerías independientes y mercados de artesanía local, ya que prefiero apoyar a los pequeños comerciantes y apreciar la calidad de los objetos en persona."
+          },
+          {
+            es: "¿Alguna vez has ido a un concierto o a un evento deportivo en directo? ¿Cómo fue?",
+            en: "Have you ever been to a live concert or sports event? What was it like?",
+            hint: "El mes pasado asistí a... • Fue absolutamente inolvidable... • Pues la acústica era...",
+            friend: "Combine preterite ('asistí', 'fue') with descriptive imperfect ('era impecable', 'escuchaba').",
+            model: "El mes pasado asistí a un concierto sinfónico al aire libre que fue absolutamente inolvidable, pues la acústica era impecable y el público escuchaba con un respeto admirable."
+          },
+          {
+            es: "¿Crees que los jóvenes tienen suficiente tiempo libre hoy en día?",
+            en: "Do you think young people have enough free time nowadays?",
+            hint: "A menudo los jóvenes tienen... • Por lo que es esencial que... • Reservar momentos...",
+            friend: "Trigger present subjunctive with 'es esencial que organicen bien sus prioridades para...'",
+            model: "A menudo los jóvenes tienen horarios muy exigentes, por lo que es esencial que organicen bien sus prioridades para reservar momentos de ocio creativo y descanso genuino."
+          }
+        ]
+      },
+      {
+        name: "2.2 Customs, Festivals & Celebrations",
+        questions: [
+          {
+            es: "¿Cuál es tu fiesta o celebración favorita del año y por qué?",
+            en: "What is your favourite festival or celebration of the year and why?",
+            hint: "Mi celebración favorita es... • Dado que celebramos... • Con música en la calle...",
+            friend: "Use 'dado que' + expressive nouns ('el triunfo de la luz', 'un ambiente de alegría compartida').",
+            model: "Mi celebración favorita es el solsticio de verano, dado que celebramos el triunfo de la luz con música en la calle, cenas comunitarias y un ambiente de alegría compartida."
+          },
+          {
+            es: "¿Cómo celebras la Navidad o una fiesta importante con tu familia?",
+            en: "How do you celebrate Christmas or an important festival with your family?",
+            hint: "En Navidad nos reunimos... • Intercambiamos libros... • Cantamos villancicos...",
+            friend: "Chain three vivid present-tense actions ('nos reunimos', 'intercambiamos', 'cantamos').",
+            model: "En Navidad nos reunimos toda la familia alrededor de la mesa, intercambiamos libros seleccionados con cariño y cantamos villancicos tradicionales hasta bien entrada la noche."
+          },
+          {
+            es: "¿Qué comidas típicas se comen durante las celebraciones en tu país?",
+            en: "What typical foods are eaten during celebrations in your country?",
+            hint: "Durante las festividades solemos... • Acompañados de... • Que llenan toda la casa...",
+            friend: "Use 'soler + infinitive' + a descriptive relative clause ('que llenan toda la casa de aromas acogedores').",
+            model: "Durante las festividades solemos preparar asados tradicionales acompañados de verduras de temporada y postres caseros especiados que llenan toda la casa de aromas acogedores."
+          },
+          {
+            es: "¿Conoces alguna fiesta tradicional de España o de Latinoamérica? ¿Cuál te gustaría visitar?",
+            en: "Do you know any traditional festival in Spain or Latin America? Which would you like to visit?",
+            hint: "Me encantaría viajar a México... • Para admirar... • Ya que me fascina cómo...",
+            friend: "Combine conditional ('Me encantaría viajar') + 'para + infinitive' + 'ya que me fascina cómo...'",
+            model: "Me encantaría viajar a México durante el Día de Muertos para admirar los altares llenos de flores de cempasúchil, ya que me fascina cómo honran la memoria con tanto arte y color."
+          },
+          {
+            es: "¿Qué opinas de fiestas españolas como La Tomatina o los Sanfermines?",
+            en: "What do you think of Spanish festivals like La Tomatina or San Fermín?",
+            hint: "Aunque entiendo su valor... • Prefiero celebraciones culturales como... • Donde el arte...",
+            friend: "Start with a concessive clause ('Aunque entiendo su valor histórico...') before giving your cultured preference.",
+            model: "Aunque entiendo su valor histórico y turístico, prefiero celebraciones culturales como las Fallas de Valencia, donde el arte escultórico y la sátira social cobran un protagonismo extraordinario."
+          },
+          {
+            es: "¿Cómo celebraste el Año Nuevo el año pasado?",
+            en: "How did you celebrate New Year last year?",
+            hint: "El año pasado recibí el Año Nuevo... • Donde escribimos... • Brindamos bajo las estrellas...",
+            friend: "Use three preterite verbs ('recibí', 'escribimos', 'brindamos') linked with 'donde'.",
+            model: "El año pasado recibí el Año Nuevo en una casa rural con mis amigos más cercanos, donde escribimos nuestros propósitos solidarios para el futuro y brindamos bajo las estrellas."
+          },
+          {
+            es: "¿Crees que es importante mantener las tradiciones antiguas? ¿Por qué?",
+            en: "Do you think it is important to keep old traditions? Why?",
+            hint: "Es vital preservar... • Porque conectan... • Siempre que evolucionen...",
+            friend: "Use 'siempre que + present subjunctive' ('siempre que evolucionen con respeto') for a Grade 9 finish.",
+            model: "Es vital preservar las tradiciones culturales porque conectan a las distintas generaciones y nos ayudan a comprender nuestra identidad colectiva, siempre que evolucionen con respeto."
+          },
+          {
+            es: "¿Prefieres las celebraciones familiares pequeñas o las grandes fiestas públicas?",
+            en: "Do you prefer small family celebrations or big public festivals?",
+            hint: "Me siento cómodo en ambos... • Aunque valoro especialmente... • Porque permiten mantener...",
+            friend: "Use 'aunque valoro especialmente...' + 'permitir + infinitive' ('permiten mantener conversaciones profundas').",
+            model: "Me siento cómodo en ambos entornos, aunque valoro especialmente las reuniones familiares íntimas porque permiten mantener conversaciones profundas y significativas con cada invitado."
+          },
+          {
+            es: "¿Has participado alguna vez en un desfile, un carnaval o una fiesta local?",
+            en: "Have you ever taken part in a parade, carnival or local festival?",
+            hint: "Hace dos años participé... • Tocando la percusión... • Fue una experiencia vibrante...",
+            friend: "Use 'hace + time + preterite' ('Hace dos años participé') + gerund ('tocando').",
+            model: "Hace dos años participé en el desfile cultural de mi barrio tocando la percusión en una comparsa comunitaria, y fue una experiencia vibrante que unió a todos los vecinos."
+          },
+          {
+            es: "¿Qué diferencias hay entre las costumbres españolas y las de tu país?",
+            en: "What differences are there between Spanish customs and those of your country?",
+            hint: "En España la vida social... • Los horarios son más tardíos... • Lo cual fomenta...",
+            friend: "Use 'se desarrolla' (reflexive passive) + 'lo cual fomenta una convivencia muy abierta'.",
+            model: "En España la vida social se desarrolla mucho más en las plazas públicas y los horarios de las comidas son más tardíos, lo cual fomenta una convivencia muy abierta y espontánea."
+          },
+          {
+            es: "¿Cómo te gustaría celebrar el fin de tus exámenes?",
+            en: "How would you like to celebrate the end of your exams?",
+            hint: "Me gustaría celebrar el final... • Organizando una excursión... • Donde podamos recorrer...",
+            friend: "Combine conditional ('Me gustaría') + gerund ('organizando') + present subjunctive ('donde podamos').",
+            model: "Me gustaría celebrar el final del curso organizando una excursión cultural a una ciudad histórica donde podamos recorrer sus monumentos y disfrutar de la gastronomía local."
+          }
+        ]
+      },
+      {
+        name: "2.3 Celebrity Culture",
+        questions: [
+          {
+            es: "¿Quién es tu famoso, actor o deportista favorito y por qué lo admiras?",
+            en: "Who is your favourite celebrity, actor or athlete and why do you admire them?",
+            hint: "Admiro enormemente a... • Porque supo integrar... • Defendiendo siempre...",
+            friend: "Use preterite of 'saber' ('supo integrar') + gerund ('defendiendo siempre la sostenibilidad').",
+            model: "Admiro enormemente al arquitecto y artista César Manrique porque supo integrar el arte con la naturaleza de Lanzarote, defendiendo siempre la sostenibilidad ecológica frente a la especulación."
+          },
+          {
+            es: "¿Crees que los famosos son buenos modelos a seguir para los jóvenes?",
+            en: "Do you think celebrities are good role models for young people?",
+            hint: "Algunos artistas utilizan... • Mientras que otros proyectan... • Conviene analizar...",
+            friend: "Contrast two groups ('Algunos... mientras que otros...') and conclude with 'conviene + infinitive'.",
+            model: "Algunos artistas y científicos utilizan su visibilidad para promover causas humanitarias y educativas, mientras que otros proyectan estilos de vida superficiales que conviene analizar con espíritu crítico."
+          },
+          {
+            es: "¿Qué ventajas y desventajas tiene ser una persona famosa?",
+            en: "What advantages and disadvantages does being a famous person have?",
+            hint: "La fama permite difundir... • Pero conlleva una pérdida... • Que puede resultar...",
+            friend: "Use 'conllevar' (to entail) + 'que puede resultar muy agotadora'.",
+            model: "La fama permite difundir mensajes positivos a millones de personas y financiar proyectos benéficos, pero conlleva una pérdida constante de intimidad que puede resultar muy agotadora."
+          },
+          {
+            es: "¿Sigues a muchos influencers o celebridades en las redes sociales?",
+            en: "Do you follow many influencers or celebrities on social media?",
+            hint: "Sigo principalmente a... • Que comparten contenido... • Ya que prefiero que...",
+            friend: "Trigger present subjunctive with 'prefiero que mi tiempo en internet sea siempre enriquecedor'.",
+            model: "Sigo principalmente a divulgadores científicos, ilustradores y escritores que comparten contenido educativo y creativo, ya que prefiero que mi tiempo en internet sea siempre enriquecedor."
+          },
+          {
+            es: "¿Piensas que los famosos ganan demasiado dinero? ¿Por qué?",
+            en: "Do you think celebrities earn too much money? Why?",
+            hint: "Considero que existe... • Entre los ingresos de... • Quienes sostienen realmente...",
+            friend: "Use 'quienes' (who — plural) to refer to essential workers: 'quienes sostienen realmente nuestra sociedad'.",
+            model: "Considero que existe una desproporción evidente entre los ingresos de ciertas celebridades y los de profesiones esenciales como los médicos o los docentes, quienes sostienen realmente nuestra sociedad."
+          },
+          {
+            es: "¿Qué opinas de los programas de telerrealidad (reality shows) y las revistas del corazón?",
+            en: "What do you think of reality TV shows and celebrity gossip magazines?",
+            hint: "No me interesan ese tipo... • Porque suelen fomentar... • Por lo que prefiero...",
+            friend: "Use 'soler + infinitive' ('suelen fomentar el conflicto artificial') + 'por lo que prefiero...'",
+            model: "No me interesan ese tipo de programas porque suelen fomentar el conflicto artificial, por lo que prefiero ver documentales culturales o debates sobre ciencia y literatura."
+          },
+          {
+            es: "¿Cómo influyen los famosos en la moda y el estilo de vida de los adolescentes?",
+            en: "How do celebrities influence teenagers' fashion and lifestyle?",
+            hint: "Las celebridades ejercen... • Aunque cada vez más... • Apuestan por la moda sostenible...",
+            friend: "Use 'ejercer una gran influencia' + 'apostar por' (to opt for/champion).",
+            model: "Las celebridades ejercen una gran influencia estética sobre los jóvenes, aunque cada vez más adolescentes apuestan por la moda sostenible y el consumo responsable en lugar de seguir tendencias pasajeras."
+          },
+          {
+            es: "¿Te gustaría ser famoso algún día o prefieres tener una vida privada?",
+            en: "Would you like to be famous one day or do you prefer having a private life?",
+            hint: "Preferiría ser reconocido por... • Antes que por la fama... • Pues valoro muchísimo...",
+            friend: "Use conditional passive ('Preferiría ser reconocido por...') + 'antes que por...'",
+            model: "Preferiría ser reconocido por el valor de mis aportaciones artísticas o profesionales antes que por la fama en sí, pues valoro muchísimo la tranquilidad de una vida privada."
+          },
+          {
+            es: "¿Qué famoso ha tenido un impacto positivo en la sociedad recientemente?",
+            en: "Which celebrity has had a positive impact on society recently?",
+            hint: "Varios músicos han impulsado... • Que ofrecen becas... • Demostrando cómo...",
+            friend: "Use present perfect ('han impulsado') + gerund ('demostrando cómo el éxito puede ponerse al servicio...').",
+            model: "Varios músicos y actores contemporáneos han impulsado fundaciones educativas que ofrecen becas artísticas a jóvenes desfavorecidos, demostrando cómo el éxito puede ponerse al servicio del bien común."
+          },
+          {
+            es: "¿Crees que la prensa respeta la vida privada de las celebridades?",
+            en: "Do you think the press respects celebrities' private lives?",
+            hint: "Con frecuencia la prensa... • Traspasa los límites... • Aunque el periodismo serio...",
+            friend: "Use 'seguir + gerund' ('sigue tratando a los creadores con el respeto que merecen').",
+            model: "Con frecuencia la prensa sensacionalista traspasa los límites éticos por motivos comerciales, aunque el periodismo cultural serio sigue tratando a los creadores con el respeto que merecen."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    theme: "Theme 3: Communication & the world around us",
+    subthemes: [
+      {
+        name: "3.1 Travel & Tourism",
+        questions: [
+          {
+            es: "¿Adónde sueles ir de vacaciones con tu familia y cómo viajáis?",
+            en: "Where do you usually go on holiday with your family and how do you travel?",
+            hint: "Solemos viajar en tren... • Ya que preferimos reducir... • Mientras disfrutamos...",
+            friend: "Combine 'soler + infinitive' + 'ya que preferimos' + 'mientras disfrutamos'.",
+            model: "Solemos viajar en tren a regiones costeras o pueblos históricos de Europa, ya que preferimos reducir nuestra huella de carbono mientras disfrutamos tranquilamente del paisaje durante el trayecto."
+          },
+          {
+            es: "¿Prefieres pasar las vacaciones en la playa, en la montaña o en una ciudad? ¿Por qué?",
+            en: "Do you prefer spending holidays at the beach, in the mountains or in a city? Why?",
+            hint: "Me fascinan las ciudades con... • Aunque también disfruto... • Para respirar aire puro...",
+            friend: "Use 'Me fascinan' (plural agreement) + 'disfrutar + gerund' ('disfruto pasando unos días').",
+            model: "Me fascinan las ciudades con un rico patrimonio arquitectónico y museístico, aunque también disfruto pasando unos días en la montaña para respirar aire puro y hacer senderismo."
+          },
+          {
+            es: "¿Adónde fuiste de vacaciones el verano pasado y qué hiciste allí?",
+            en: "Where did you go on holiday last summer and what did you do there?",
+            hint: "El verano pasado viajé a... • Donde visitamos... • Practicamos español...",
+            friend: "Chain four preterite verbs ('viajé', 'visitamos', 'asistimos', 'practicamos') smoothly.",
+            model: "El verano pasado viajé a Andalucía con mi familia, donde visitamos la Alhambra de Granada, asistimos a un espectáculo de flamenco auténtico y practicamos español con los habitantes locales."
+          },
+          {
+            es: "¿Cuál ha sido el mejor o el peor viaje de tu vida?",
+            en: "What has been the best or worst trip of your life?",
+            hint: "Mi mejor viaje fue... • Porque descubrí... • Una hospitalidad que nunca olvidaré...",
+            friend: "Combine preterite ('fue', 'descubrí') with simple future ('nunca olvidaré').",
+            model: "Mi mejor viaje fue una ruta cultural por el norte de España, porque descubrí paisajes verdes espectaculares, una gastronomía exquisita y una hospitalidad que nunca olvidaré."
+          },
+          {
+            es: "¿Dónde te alojaste en tus últimas vacaciones y cómo era el alojamiento?",
+            en: "Where did you stay on your last holiday and what was the accommodation like?",
+            hint: "Nos alojamos en una casa rural... • Que tenía un patio... • Unas vistas impresionantes...",
+            friend: "Contrast preterite ('Nos alojamos') with descriptive imperfect ('tenía').",
+            model: "Nos alojamos en una casa rural restaurada con materiales sostenibles que tenía un patio lleno de plantas aromáticas y unas vistas impresionantes hacia el valle."
+          },
+          {
+            es: "¿Qué tiempo hizo durante tus últimas vacaciones?",
+            en: "What was the weather like during your last holiday?",
+            hint: "Hizo un tiempo primaveral... • Con cielos despejados... • Lo cual nos permitió...",
+            friend: "Use preterite weather ('Hizo un tiempo primaveral') + 'lo cual nos permitió caminar...'",
+            model: "Hizo un tiempo primaveral muy agradable con cielos despejados y una brisa suave, lo cual nos permitió caminar por la ciudad durante horas sin pasar demasiado calor."
+          },
+          {
+            es: "¿Adónde te gustaría viajar en el futuro si tuvieras mucho dinero?",
+            en: "Where would you like to travel in the future if you had a lot of money?",
+            hint: "Si tuviera la oportunidad... • Viajaría a Perú... • Para recorrer los Andes...",
+            friend: "Use 'Si tuviera...' (imperfect subjunctive) + conditional ('viajaría') + 'para + infinitive'.",
+            model: "Si tuviera la oportunidad económica, viajaría a Perú para recorrer los Andes y conocer de cerca la historia de las civilizaciones precolombinas y su artesanía textil."
+          },
+          {
+            es: "¿Qué ventajas y desventajas tiene el turismo para las ciudades y las costas?",
+            en: "What advantages and disadvantages does tourism have for cities and coasts?",
+            hint: "El turismo impulsa... • Pero si no se gestiona... • Puede masificar...",
+            friend: "Use passive 'se' ('si no se gestiona de forma sostenible') to show top-tier grammar.",
+            model: "El turismo impulsa la economía local y fomenta el intercambio cultural, pero si no se gestiona de forma sostenible puede masificar los centros históricos y encarecer la vivienda."
+          },
+          {
+            es: "¿Prefieres viajar con tu familia o con tus amigos? ¿Por qué?",
+            en: "Do you prefer travelling with your family or with your friends? Why?",
+            hint: "Me encanta viajar con... • Porque compartimos intereses... • Aunque también me ilusiona...",
+            friend: "Use 'me ilusiona + infinitive' ('también me ilusiona hacer viajes educativos con mis amigos').",
+            model: "Me encanta viajar con mi familia porque compartimos intereses culturales muy similares, aunque también me ilusiona hacer viajes educativos con mis amigos para ganar independencia."
+          },
+          {
+            es: "¿Qué opinas de las vacaciones en tu propio país frente a viajar al extranjero?",
+            en: "What do you think of holidays in your own country versus travelling abroad?",
+            hint: "Explorar nuestro propio país es... • Mientras que viajar al extranjero... • Amplía nuestra visión...",
+            friend: "Use infinitive subjects ('Explorar...', 'viajar...') connected by 'mientras que'.",
+            model: "Explorar nuestro propio país es maravilloso para redescubrir tesoros naturales cercanos sin contaminar tanto, mientras que viajar al extranjero amplía nuestra visión del mundo."
+          },
+          {
+            es: "¿Qué es lo que más te gusta hacer cuando visitas un país nuevo?",
+            en: "What do you like doing most when you visit a new country?",
+            hint: "Lo que más disfruto es... • Pasear por los mercados... • Comprender su cultura...",
+            friend: "Open with 'Lo que más disfruto es...' followed by three infinitive clauses.",
+            model: "Lo que más disfruto es pasear por los mercados locales, visitar galerías de arte y conversar con la gente del lugar para comprender su cultura desde dentro."
+          }
+        ]
+      },
+      {
+        name: "3.2 Media & Technology",
+        questions: [
+          {
+            es: "¿Para qué usas tu teléfono móvil todos los días?",
+            en: "What do you use your mobile phone for every day?",
+            hint: "Utilizo el móvil como una herramienta... • Escucho pódcasts... • Mantengo el contacto...",
+            friend: "Show purposeful, positive use with three crisp present-tense verbs ('escucho', 'leo', 'mantengo').",
+            model: "Utilizo el móvil estrictamente como una herramienta creativa y educativa: escucho pódcasts culturales, leo artículos científicos y mantengo el contacto con mis amigos y familiares."
+          },
+          {
+            es: "¿Cuáles son tus aplicaciones o redes sociales favoritas y por qué?",
+            en: "What are your favourite apps or social media and why?",
+            hint: "Mis aplicaciones favoritas son... • Dado que me permiten... • Acceder a miles de libros...",
+            friend: "Use 'dado que me permiten estudiar español y acceder a miles de libros desde cualquier lugar'.",
+            model: "Mis aplicaciones favoritas son las plataformas de aprendizaje de idiomas y las bibliotecas digitales, dado que me permiten estudiar español y acceder a miles de libros desde cualquier lugar."
+          },
+          {
+            es: "¿Cuáles son los peligros de usar internet y las redes sociales?",
+            en: "What are the dangers of using the internet and social media?",
+            hint: "El uso excesivo puede generar... • Por lo que es fundamental... • Navegar con espíritu crítico...",
+            friend: "Use 'es fundamental + infinitive' ('navegar con espíritu crítico y proteger siempre nuestra privacidad').",
+            model: "El uso excesivo e irreflexivo de internet puede generar desinformación y aislamiento social, por lo que es fundamental navegar con espíritu crítico y proteger siempre nuestra privacidad."
+          },
+          {
+            es: "¿Crees que los jóvenes pasan demasiado tiempo mirando pantallas?",
+            en: "Do you think young people spend too much time looking at screens?",
+            hint: "Muchos jóvenes pasan horas... • Pero si empleamos... • Puede ser un recurso...",
+            friend: "Use 'pasar horas + gerund' ('consumiendo contenido pasivo') contrasted with a positive conditional clause.",
+            model: "Muchos jóvenes pasan horas consumiendo contenido pasivo, pero si empleamos la tecnología con moderación y fines constructivos, puede ser un recurso extraordinario para el aprendizaje."
+          },
+          {
+            es: "¿Cómo ha cambiado la tecnología la forma en que nos comunicamos con los demás?",
+            en: "How has technology changed the way we communicate with others?",
+            hint: "La tecnología nos permite... • Facilitando proyectos... • Que antes habrían sido...",
+            friend: "Use a gerund ('facilitando proyectos') + conditional perfect ('que antes habrían sido impensables').",
+            model: "La tecnología nos permite colaborar instantáneamente con personas de otros continentes, facilitando proyectos artísticos y educativos internacionales que antes habrían sido impensables."
+          },
+          {
+            es: "¿Prefieres hablar con tus amigos por mensaje o en persona? ¿Por qué?",
+            en: "Do you prefer talking to your friends by message or in person? Why?",
+            hint: "Prefiero conversar en persona... • Siempre que es posible... • Transmite calidez...",
+            friend: "Use 'que ningún mensaje digital puede sustituir' as an impactful closing clause.",
+            model: "Prefiero conversar en persona siempre que es posible porque la comunicación cara a cara transmite calidez, empatía y matices emocionales que ningún mensaje digital puede sustituir."
+          },
+          {
+            es: "¿Cómo usaste la tecnología ayer para tus estudios o tu entretenimiento?",
+            en: "How did you use technology yesterday for your studies or entertainment?",
+            hint: "Ayer utilicé una aplicación... • Luego vi una conferencia... • Que me resultó fascinante...",
+            friend: "Combine two preterite verbs ('utilicé', 'vi') + 'que me resultó fascinante'.",
+            model: "Ayer utilicé una aplicación interactiva para practicar vocabulario avanzado de español y luego vi una conferencia en línea sobre arquitectura bioclimática que me resultó fascinante."
+          },
+          {
+            es: "¿Qué opinas del ciberacoso y cómo se puede prevenir?",
+            en: "What do you think of cyberbullying and how can it be prevented?",
+            hint: "Es un problema grave que... • Debemos erradicar... • Fomentando la educación...",
+            friend: "Use 'debemos erradicar' + two gerunds ('fomentando... y promoviendo...').",
+            model: "El ciberacoso es un problema grave que debemos erradicar fomentando la educación digital ética desde la infancia y promoviendo la empatía y el respeto en todos los espacios virtuales."
+          },
+          {
+            es: "¿Podrías vivir un fin de semana entero sin tu móvil ni internet? ¿Por qué?",
+            en: "Could you live a whole weekend without your phone or the internet? Why?",
+            hint: "Sin duda alguna... • Suelo desconectar... • Para dedicarme plenamente a...",
+            friend: "Use 'Sin duda alguna' + 'soler + infinitive' + 'para dedicarme plenamente a...'",
+            model: "Sin duda alguna, de hecho suelo desconectar el teléfono todos los domingos para dedicarme plenamente a la lectura, la pintura y la convivencia tranquila con mi familia."
+          },
+          {
+            es: "¿Cómo crees que la inteligencia artificial cambiará nuestras vidas en el futuro?",
+            en: "How do you think artificial intelligence will change our lives in the future?",
+            hint: "Si se desarrolla de manera ética... • Ayudará a avanzar... • Liberará tiempo para que...",
+            friend: "Combine passive 'se' + simple future ('ayudará', 'liberará') + present subjunctive ('nos dediquemos').",
+            model: "Si se desarrolla de manera ética y responsable, la inteligencia artificial ayudará a avanzar en la investigación médica y liberará tiempo para que los humanos nos dediquemos a la creatividad."
+          }
+        ]
+      },
+      {
+        name: "3.3 Environment & Where People Live",
+        questions: [
+          {
+            es: "¿Dónde vives exactamente y cómo describirías tu barrio o ciudad?",
+            en: "Where do you live exactly and how would you describe your neighbourhood or city?",
+            hint: "Vivo en un barrio tranquilo... • Que destaca por... • Su vibrante oferta...",
+            friend: "Use 'destacar por' (to stand out for) with rich nouns like 'diversidad cultural' and 'oferta de museos'.",
+            model: "Vivo en un barrio tranquilo y arbolado de Londres que destaca por su diversidad cultural, sus parques históricos y su vibrante oferta de museos y centros comunitarios."
+          },
+          {
+            es: "¿Qué es lo que más te gusta y lo que menos te gusta de tu zona?",
+            en: "What do you like most and least about your area?",
+            hint: "Lo que más valoro es... • Aunque desearía que hubiera... • Más carriles bici...",
+            friend: "Combine 'Lo que más valoro es...' with imperfect subjunctive 'desearía que hubiera aún más carriles bici'.",
+            model: "Lo que más valoro es poder caminar hasta bibliotecas y zonas verdes en pocos minutos, aunque desearía que hubiera aún más carriles bici seguros para reducir el tráfico urbano."
+          },
+          {
+            es: "¿Qué se puede hacer para divertirse en tu ciudad o pueblo?",
+            en: "What can you do to have fun in your city or town?",
+            hint: "En mi ciudad se puede asistir a... • Visitar exposiciones... • Remar en los lagos...",
+            friend: "Use impersonal 'se puede' followed by three varied cultural and outdoor infinitive activities.",
+            model: "En mi ciudad se puede asistir a conciertos gratuitos, visitar exposiciones de arte contemporáneo o remar en los lagos de los parques públicos durante los fines de semana."
+          },
+          {
+            es: "¿Prefieres vivir en el campo o en una gran ciudad? ¿Por qué?",
+            en: "Do you prefer living in the countryside or in a big city? Why?",
+            hint: "Adoro la riqueza cultural... • Pero sueño con vivir... • Para disfrutar del silencio...",
+            friend: "Use 'soñar con + infinitive' ('sueño con vivir cerca de la naturaleza en el futuro').",
+            model: "Adoro la riqueza cultural y la diversidad de una gran ciudad, pero sueño con vivir cerca de la naturaleza en el futuro para disfrutar del silencio y de un ritmo de vida más pausado."
+          },
+          {
+            es: "¿Cómo era tu ciudad hace diez años en comparación con ahora?",
+            en: "What was your city like ten years ago compared to now?",
+            hint: "Hace diez años había... • Mientras que hoy en día... • Se han peatonalizado...",
+            friend: "Contrast imperfect 'había' with present perfect passive 'se han peatonalizado' and 'se han plantado'.",
+            model: "Hace diez años había mucho más tráfico en las calles principales, mientras que hoy en día se han peatonalizado varias zonas y se han plantado numerosos árboles nuevos."
+          },
+          {
+            es: "¿Dónde te gustaría vivir cuando seas mayor y por qué?",
+            en: "Where would you like to live when you are older and why?",
+            hint: "Me gustaría vivir en... • Donde pudiera ir en bicicleta... • Disfrutar de una vida...",
+            friend: "Use conditional ('Me gustaría vivir') + imperfect subjunctive ('donde pudiera ir en bicicleta').",
+            model: "Me gustaría vivir en una ciudad mediterránea sostenible y acogedora donde pudiera ir en bicicleta al trabajo y disfrutar de una vida comunitaria activa al aire libre."
+          },
+          {
+            es: "¿Cuáles son los problemas medioambientales más graves en tu zona y en el planeta?",
+            en: "What are the most serious environmental problems in your area and on the planet?",
+            hint: "El calentamiento global... • Son amenazas urgentes que... • Exigen una transición...",
+            friend: "Use 'que exigen una transición inmediata hacia las energías renovables y una economía circular'.",
+            model: "El calentamiento global y la pérdida de biodiversidad son amenazas urgentes que exigen una transición inmediata hacia las energías renovables y una economía circular responsable."
+          },
+          {
+            es: "¿Qué haces en casa todos los días para proteger el medio ambiente y reciclar?",
+            en: "What do you do at home every day to protect the environment and recycle?",
+            hint: "En casa reciclamos meticulosamente... • Compostamos los restos... • Compramos a granel...",
+            friend: "Use three eco-action verbs ('reciclamos', 'compostamos', 'compramos') + 'para evitar por completo...'",
+            model: "En casa reciclamos meticulosamente todos los residuos, compostamos los restos orgánicos y compramos productos a granel para evitar por completo los envases de plástico innecesarios."
+          },
+          {
+            es: "¿Qué hiciste recientemente para ahorrar energía o reducir el uso de plástico?",
+            en: "What did you do recently to save energy or reduce plastic use?",
+            hint: "La semana pasada participé... • Cambié todas las bombillas... • De bajo consumo...",
+            friend: "Combine two preterite actions ('participé en una jornada de limpieza' + 'cambié todas las bombillas').",
+            model: "La semana pasada participé en una jornada comunitaria de limpieza en un parque local y cambié todas las bombillas de mi habitación por iluminación LED de bajo consumo."
+          },
+          {
+            es: "¿Crees que el transporte público en tu ciudad es bueno o debería mejorar?",
+            en: "Do you think public transport in your city is good or should it improve?",
+            hint: "Nuestra red de transporte es... • Aunque debería ser más económica... • Para animar a...",
+            friend: "Contrast present ('es bastante eficiente') with conditional ('debería ser más económica para animar a...').",
+            model: "Nuestra red de transporte público es bastante eficiente y conecta bien todos los barrios, aunque debería ser más económica para animar a más ciudadanos a dejar el coche en casa."
+          },
+          {
+            es: "¿Qué deberían hacer los gobiernos para luchar contra el cambio climático en el futuro?",
+            en: "What should governments do to fight climate change in the future?",
+            hint: "Los gobiernos deberían invertir... • Proteger los ecosistemas... • Aprobar leyes que...",
+            friend: "Use conditional ('deberían invertir') + present subjunctive ('leyes que incentiven la producción ecológica').",
+            model: "Los gobiernos deberían invertir decididamente en energías limpias, proteger los ecosistemas naturales y aprobar leyes que incentiven la producción ecológica y el transporte sostenible."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// ==========================================
+// 2. 10-ITEM GRADE 9 GRAMMAR & SKILL MATRIX
+// ==========================================
+const SKILL_ITEMS = [
+  {
+    id: "present",
+    name: "Present & Soler",
+    ex: "suelo, vivo, disfruto",
+    regex: /\b(suelo|solemos|vivo|disfruto|prefiero|considero|opino|creo|hago|voy|tengo|son|es|me llevo|me encanta|me fascina|me apasiona)\b/i
+  },
+  {
+    id: "preterite",
+    name: "Preterite Past",
+    ex: "fui, hice, viajé, asistí",
+    regex: /\b(fui|fuimos|hice|hicimos|vi|vimos|viajé|asistí|participé|organicé|analizamos|debatimos|colaboré|recibí|di|preparé|cambié|descubrí|supo|dedicó|unió|fue|enseñaron|conmovió)\b/i
+  },
+  {
+    id: "imperfect",
+    name: "Imperfect Past",
+    ex: "era, iba, practicaba, había",
+    regex: /\b(era|eran|iba|practicaba|tenía|había|escuchaba|vivía|estudiaba)\b/i
+  },
+  {
+    id: "perfect",
+    name: "Present / Pluperfect",
+    ex: "he ido, han impulsado, había",
+    regex: /\b(he|has|ha|hemos|han|había|habíamos)\s+[a-záéíóúñ]+(ado|ido|to|so|cho)\b/i
+  },
+  {
+    id: "future",
+    name: "Near / Simple Future",
+    ex: "voy a ir, viajaré, olvidaré",
+    regex: /\b(voy a|vas a|va a|vamos a|van a)\s+[a-záéíóúñ]+(ar|er|ir)\b|\b[a-záéíóúñ]+(aré|eré|iré|ará|erá|irá|aremos|eremos|iremos|arán|erán|irán)\b/i
+  },
+  {
+    id: "conditional",
+    name: "Conditional Tense",
+    ex: "me encantaría, sería, debería",
+    regex: /\b[a-záéíóúñ]+(aría|ería|iría|aríamos|eríamos|iríamos|arían|erían|irían)\b/i
+  },
+  {
+    id: "subjunctive",
+    name: "Subjunctive Mood",
+    ex: "sea, tuviera, dediquemos, termine",
+    regex: /\b(sea|sean|tenga|tengan|tuviera|pudiera|hubiera|dediquemos|empecemos|empezara|termine|organice|organicen|evolucionen|incentiven|vayamos|hagamos|podamos)\b/i
+  },
+  {
+    id: "idioms",
+    name: "Idioms & Gerunds",
+    ex: "acabo de, llevo, seguir + -ndo",
+    regex: /\b(acabo de|acaba de|acabamos de|llevo|lleva|llevamos|sigue|siguen|se puede|se han|se desarrolla|se requiere|se gestiona)\b|\b[a-záéíóúñ]+(ando|iendo|yendo)\b/i
+  },
+  {
+    id: "opinions",
+    name: "Justified Opinions",
+    ex: "puesto que, dado que, ya que",
+    regex: /\b(puesto que|dado que|ya que|porque|pues|lo cual|lo que|considero que|opino que|me decanto por|me conmovió)\b/i
+  },
+  {
+    id: "connectors",
+    name: "Complex Connectors",
+    ex: "aunque, mientras que, sin duda",
+    regex: /\b(aunque|mientras|sin embargo|no solo|sino que|además|por lo que|siempre que|sin duda|sumamente|profundamente|mutuamente|equitativamente)\b/i
+  }
+];
+
+const BADGES = [
+  { id: "first_step", label: "🌱 Primer Paso", desc: "Evaluate your first answer", check: s => s.evaluatedCount >= 1 },
+  { id: "polyglot_3", label: "🔥 3-Clause Pro", desc: "Deliver a 3+ clause reply", check: s => s.threeClauseCount >= 1 },
+  { id: "time_lord", label: "⏳ Time Traveller", desc: "Use Past, Present & Future", check: s => s.counts.present > 0 && (s.counts.preterite > 0 || s.counts.imperfect > 0) && (s.counts.future > 0 || s.counts.conditional > 0) },
+  { id: "subj_star", label: "💎 Subjunctive Master", desc: "Trigger the Subjunctive", check: s => s.counts.subjunctive >= 1 },
+  { id: "matrix_5", label: "⚡ Halfway Hero", desc: "Unlock 5/10 Matrix skills", check: s => Object.values(s.counts).filter(v => v > 0).length >= 5 },
+  { id: "matrix_10", label: "👑 Grade 9 Virtuoso", desc: "Unlock all 10 Matrix skills!", check: s => Object.values(s.counts).filter(v => v > 0).length === 10 }
+];
+
+// ==========================================
+// 3. STATE & WEB AUDIO SOUND EFFECTS
+// ==========================================
+let state = {
+  themeIdx: 0,
+  subthemeIdx: 0,
+  qIdx: 0,
+  xp: 0,
+  evaluatedCount: 0,
+  threeClauseCount: 0,
+  counts: {},
+  earnedBadges: {},
+  historyLog: [],
+  timerSeconds: 420,
+  timerRunning: false,
+  timerInterval: null,
+  recording: false
+};
+SKILL_ITEMS.forEach(item => state.counts[item.id] = 0);
+
+// Audio Synthesizer for pleasant pings, chords & celebrations
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(freqs, duration = 0.18, type = 'sine', gainVal = 0.12) {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, audioCtx.currentTime + idx * 0.08);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + idx * 0.08);
+      osc.stop(audioCtx.currentTime + idx * 0.08 + duration + 0.02);
+    });
+  } catch (e) {}
+}
+function playPing() { playTone([880, 1318.5], 0.22, 'sine', 0.11); }
+function playSuccessChord() { playTone([523.25, 659.25, 783.99, 1046.5], 0.3, 'triangle', 0.12); }
+function playBadgeFanfare() { playTone([587.33, 739.99, 880, 1174.66], 0.38, 'sine', 0.14); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ==========================================
+// 4. NAVIGATION & RENDERING
+// ==========================================
+function currentSubtheme() {
+  return CURRICULUM[state.themeIdx].subthemes[state.subthemeIdx];
+}
+function currentQ() {
+  return currentSubtheme().questions[state.qIdx];
+}
+
+function selectTheme(tIdx) {
+  document.querySelectorAll('.theme-tab').forEach(btn => {
+    btn.classList.toggle('active', String(btn.dataset.theme) === String(tIdx));
+  });
+  if (tIdx === 'guide') {
+    document.getElementById('practiceView').style.display = 'none';
+    document.getElementById('guideView').classList.add('active');
+    return;
+  }
+  document.getElementById('guideView').classList.remove('active');
+  document.getElementById('practiceView').style.display = 'block';
+  state.themeIdx = Number(tIdx);
+  state.subthemeIdx = 0;
+  state.qIdx = 0;
+  renderSubthemeTabs();
+  renderQuestion();
+}
+
+function renderSubthemeTabs() {
+  const wrap = document.getElementById('subthemeTabs');
+  const subs = CURRICULUM[state.themeIdx].subthemes;
+  wrap.innerHTML = subs.map((s, idx) => `
+    <button class="subtheme-tab ${idx === state.subthemeIdx ? 'active' : ''}" onclick="selectSubtheme(${idx})">
+      ${s.name} (${s.questions.length})
+    </button>
+  `).join('');
+}
+
+function selectSubtheme(sIdx) {
+  state.subthemeIdx = sIdx;
+  state.qIdx = 0;
+  renderSubthemeTabs();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const sub = currentSubtheme();
+  const q = currentQ();
+  document.getElementById('qCounter').textContent = `Question ${state.qIdx + 1} of ${sub.questions.length}`;
+  document.getElementById('questionEs').textContent = q.es;
+  document.getElementById('questionEn').textContent = q.en;
+
+  const sel = document.getElementById('qJumpSelect');
+  sel.innerHTML = sub.questions.map((item, i) => `
+    <option value="${i}" ${i === state.qIdx ? 'selected' : ''}>Q${i + 1}: ${item.es.slice(0, 38)}...</option>
+  `).join('');
+
+  // Clear input & panels
+  document.getElementById('answerInput').value = '';
+  document.getElementById('clauseCountTag').textContent = '0 clauses detected';
+  ['hintBox', 'friendBox', 'sosBox', 'evalBox'].forEach(id => {
+    document.getElementById(id).classList.remove('visible');
+  });
+}
+
+function jumpToQuestion(idx) {
+  state.qIdx = Number(idx);
+  renderQuestion();
+}
+
+function nextQuestion() {
+  const total = currentSubtheme().questions.length;
+  state.qIdx = (state.qIdx + 1) % total;
+  renderQuestion();
+  playTone([659.25], 0.12, 'sine', 0.08);
+}
+
+// ==========================================
+// 5. SPEECH SYNTHESIS (TTS) & RECOGNITION (STT)
+// ==========================================
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    showToast("Speech synthesis not supported in this browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'es-ES';
+  utter.rate = 0.94;
+  const voices = window.speechSynthesis.getVoices();
+  const esVoice = voices.find(v => v.lang.startsWith('es-ES')) || voices.find(v => v.lang.startsWith('es'));
+  if (esVoice) utter.voice = esVoice;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakQuestion() {
+  speakText(currentQ().es);
+}
+
+function speakUserAnswer() {
+  const txt = document.getElementById('answerInput').value.trim();
+  if (!txt) {
+    showToast("Record or type an answer first!");
+    return;
+  }
+  speakText(txt);
+}
+
+let recognition = null;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'es-ES';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    state.recording = true;
+    const btn = document.getElementById('recordBtn');
+    btn.classList.add('recording');
+    btn.textContent = '⏹ Stop Recording';
+    document.getElementById('micStatus').textContent = '🔴 Listening in Spanish... speak clearly';
+  };
+
+  recognition.onresult = (event) => {
+    let finalTranscript = '';
+    let interimTranscript = '';
+    for (let i = 0; i < event.results.length; i++) {
+      if (event.results[i].isFinal) {
+        finalTranscript += event.results[i][0].transcript + ' ';
+      } else {
+        interimTranscript += event.results[i][0].transcript;
+      }
+    }
+    const box = document.getElementById('answerInput');
+    box.value = (finalTranscript + interimTranscript).trim();
+    liveAnalyze();
+  };
+
+  recognition.onerror = (e) => {
+    document.getElementById('micStatus').textContent = `⚠️ Mic note (${e.error}) — you can also type your Spanish answer`;
+    stopRecordingUI();
+  };
+
+  recognition.onend = () => {
+    stopRecordingUI();
+  };
+}
+
+function stopRecordingUI() {
+  state.recording = false;
+  const btn = document.getElementById('recordBtn');
+  btn.classList.remove('recording');
+  btn.textContent = '🎤 Speak Answer';
+  document.getElementById('micStatus').textContent = 'Recording stopped — ready to evaluate or edit';
+}
+
+function toggleRecording() {
+  if (!recognition) {
+    showToast("Speech recognition unavailable here — please type your answer in the box.");
+    return;
+  }
+  if (state.recording) {
+    recognition.stop();
+  } else {
+    try {
+      recognition.start();
+    } catch (e) {
+      recognition.stop();
+    }
+  }
+}
+
+// ==========================================
+// 6. LIFELINES: HINT, PHONE A FRIEND, SOS
+// ==========================================
+function showHint() {
+  const q = currentQ();
+  q.hintSpeech = q.hint.replace(/•/g, '.');
+  document.getElementById('hintContent').innerHTML = `<strong>Ideas to start:</strong> ${q.hint}`;
+  document.getElementById('hintBox').classList.add('visible');
+  playTone([587.33, 783.99], 0.15, 'sine', 0.08);
+}
+
+function showPhoneAFriend() {
+  const q = currentQ();
+  q.friendSpeech = q.model.split(',')[0] + '.';
+  document.getElementById('friendContent').innerHTML = q.friend;
+  document.getElementById('friendBox').classList.add('visible');
+  playTone([659.25, 880], 0.16, 'sine', 0.09);
+}
+
+function showSOS() {
+  const q = currentQ();
+  document.getElementById('sosContent').textContent = q.model;
+  document.getElementById('sosBox').classList.add('visible');
+  speakText(q.model);
+}
+
+// ==========================================
+// 7. LIVE GRAMMAR TRACKING & EVALUATION
+// ==========================================
+function countClauses(text) {
+  if (!text.trim()) return 0;
+  const parts = text
+    .split(/[,.;:!?]+|\b(?:y|e|o|u|pero|sino|porque|puesto que|dado que|ya que|aunque|mientras|donde|cuando|que|lo cual|lo que|para que|si)\b/i)
+    .map(s => s.trim())
+    .filter(s => s.split(/\s+/).length >= 2);
+  return Math.max(1, parts.length);
+}
+
+function liveAnalyze() {
+  const text = document.getElementById('answerInput').value;
+  const clauses = text.trim() ? countClauses(text) : 0;
+  const tag = document.getElementById('clauseCountTag');
+  tag.textContent = `${clauses} clause${clauses === 1 ? '' : 's'} detected ${clauses >= 3 ? '✅ (Target met!)' : '(Aim for 3+)'}`;
+  tag.style.color = clauses >= 3 ? 'var(--success)' : 'var(--text-muted)';
+}
+
+function renderTrackerAndBadges() {
+  const grid = document.getElementById('trackerGrid');
+  let unlockedCount = 0;
+  grid.innerHTML = SKILL_ITEMS.map(item => {
+    const cnt = state.counts[item.id] || 0;
+    if (cnt > 0) unlockedCount++;
+    return `
+      <div class="tracker-item ${cnt > 0 ? 'unlocked' : ''}" id="track_${item.id}">
+        <div class="tracker-info">
+          <span class="tracker-name">${cnt > 0 ? '✅' : '⬜'} ${item.name}</span>
+          <span class="tracker-ex">${item.ex}</span>
+        </div>
+        <span class="tracker-count">${cnt}</span>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('matrixProgress').textContent = `${unlockedCount} / 10`;
+
+  const bGrid = document.getElementById('badgesGrid');
+  bGrid.innerHTML = BADGES.map(b => {
+    const earned = !!state.earnedBadges[b.id];
+    return `<span class="badge-chip ${earned ? 'earned' : ''}" title="${b.desc}">${b.label}</span>`;
+  }).join('');
+
+  // XP & Level
+  const level = Math.floor(state.xp / 150) + 1;
+  const titles = ["Principiante", "Explorador", "Conversador", "Orador Culto", "Maestro AQA"];
+  const title = titles[Math.min(level - 1, titles.length - 1)];
+  document.getElementById('levelBadge').textContent = `Lvl ${level} • ${title}`;
+  document.getElementById('xpText').textContent = `${state.xp} XP`;
+  document.getElementById('xpBarFill').style.width = `${((state.xp % 150) / 150) * 100}%`;
+}
+
+function evaluateAnswer() {
+  const text = document.getElementById('answerInput').value.trim();
+  if (!text) {
+    showToast("Speak or type your answer in Spanish first!");
+    return;
+  }
+
+  const clauses = countClauses(text);
+  const words = text.split(/\s+/).length;
+  let newlyHit = [];
+  let hitNames = [];
+
+  SKILL_ITEMS.forEach(item => {
+    if (item.regex.test(text)) {
+      state.counts[item.id] = (state.counts[item.id] || 0) + 1;
+      newlyHit.push(item.id);
+      hitNames.push(item.name);
+    }
+  });
+
+  state.evaluatedCount++;
+  if (clauses >= 3) state.threeClauseCount++;
+
+  // Calculate XP & Band Estimate
+  const earnedXP = 20 + (clauses >= 3 ? 25 : clauses * 5) + (newlyHit.length * 12);
+  state.xp += earnedXP;
+
+  let bandText = "Developing (Grades 4–5)";
+  if (clauses >= 3 && newlyHit.length >= 3 && words >= 18) {
+    bandText = "Top Band! (Grades 8–9)";
+  } else if (clauses >= 2 && newlyHit.length >= 2) {
+    bandText = "Strong Mid-High (Grades 6–7)";
+  }
+
+  // Save to session report log
+  state.historyLog.push({
+    theme: CURRICULUM[state.themeIdx].theme,
+    subtheme: currentSubtheme().name,
+    question: currentQ().es,
+    answer: text,
+    clauses,
+    skills: hitNames,
+    band: bandText
+  });
+
+  // Check Badges
+  let newBadge = false;
+  BADGES.forEach(b => {
+    if (!state.earnedBadges[b.id] && b.check(state)) {
+      state.earnedBadges[b.id] = true;
+      newBadge = true;
+      showToast(`🏆 Badge Unlocked: ${b.label}!`);
+    }
+  });
+
+  renderTrackerAndBadges();
+
+  // Dazzle & Ping for hit matrix items
+  if (newlyHit.length > 0) {
+    playPing();
+    newlyHit.forEach(id => {
+      const el = document.getElementById(`track_${id}`);
+      if (el) {
+        el.classList.remove('dazzle');
+        void el.offsetWidth;
+        el.classList.add('dazzle');
+      }
+    });
+  }
+  if (newBadge) {
+    setTimeout(playBadgeFanfare, 220);
+  } else {
+    setTimeout(playSuccessChord, 140);
+  }
+
+  // Build Examiner Feedback
+  const strengths = [];
+  const improvements = [];
+  if (clauses >= 3) strengths.push(`Great development with <strong>${clauses} clauses</strong>.`);
+  else improvements.push(`Expand to <strong>3+ clauses</strong> using connectives like <em>puesto que, aunque</em>, or <em>lo cual</em>.`);
+
+  if (hitNames.length > 0) strengths.push(`Detected Grade 9 features: <strong>${hitNames.join(', ')}</strong>.`);
+  else improvements.push(`Include varied tenses (past/future) and justified opinions.`);
+
+  if (!text.includes('¿') && !text.includes('?')) {
+    improvements.push(`Remember: in the real exam, ask the examiner a question (e.g., <em>¿Y usted, qué opina?</em>).`);
+  }
+
+  document.getElementById('evalScoreBadge').textContent = `${bandText} (+${earnedXP} XP)`;
+  document.getElementById('evalContent').innerHTML = `
+    <p style="margin-bottom:6px;"><strong>✅ What went well:</strong> ${strengths.join(' ')}</p>
+    <p><strong>🎯 Next step for Grade 9:</strong> ${improvements.length ? improvements.join(' ') : 'Outstanding complexity! Compare your phrasing with the SOS Model Answer to polish vocabulary even further.'}</p>
+  `;
+  document.getElementById('evalBox').classList.add('visible');
+}
+
+// ==========================================
+// 8. EXAM COUNTDOWN TIMER (7 MINUTES)
+// ==========================================
+function updateTimerUI() {
+  const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+  const secs = String(state.timerSeconds % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+  const pill = document.getElementById('timerPill');
+  pill.classList.toggle('running', state.timerRunning);
+  pill.classList.toggle('low', state.timerSeconds <= 60 && state.timerSeconds > 0);
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('timerToggleBtn');
+  if (state.timerRunning) {
+    clearInterval(state.timerInterval);
+    state.timerRunning = false;
+    btn.textContent = 'Start';
+  } else {
+    state.timerRunning = true;
+    btn.textContent = 'Pause';
+    state.timerInterval = setInterval(() => {
+      if (state.timerSeconds > 0) {
+        state.timerSeconds--;
+        updateTimerUI();
+      } else {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Done';
+        playBadgeFanfare();
+        showToast("⏱️ Time's up! 7-minute General Conversation complete.");
+      }
+    }, 1000);
+  }
+  updateTimerUI();
+}
+
+function resetTimer() {
+  clearInterval(state.timerInterval);
+  state.timerRunning = false;
+  state.timerSeconds = 420;
+  document.getElementById('timerToggleBtn').textContent = 'Start';
+  updateTimerUI();
+}
+
+function resetSessionStats() {
+  state.xp = 0;
+  state.evaluatedCount = 0;
+  state.threeClauseCount = 0;
+  state.earnedBadges = {};
+  state.historyLog = [];
+  SKILL_ITEMS.forEach(item => state.counts[item.id] = 0);
+  renderTrackerAndBadges();
+  showToast("Session stats reset.");
+}
+
+// ==========================================
+// 9. PDF PROGRESS REPORT DOWNLOAD
+// ==========================================
+function downloadPDFReport() {
+  if (!window.jspdf) {
+    showToast("PDF library still loading — try again in a second.");
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const user = document.getElementById('usernameInput').value.trim() || 'GCSE Spanish Candidate';
+  const dateStr = new Date().toLocaleDateString('en-GB');
+
+  // Header
+  doc.setFillColor(26, 115, 232);
+  doc.rect(0, 0, 210, 28, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(17);
+  doc.text('AQA GCSE Spanish (8692) — Speaking Progress Report', 14, 13);
+  doc.setFontSize(10);
+  doc.text(`Student: ${user}   |   Date: ${dateStr}   |   Total XP: ${state.xp}`, 14, 21);
+
+  let y = 38;
+  doc.setTextColor(31, 31, 31);
+  doc.setFontSize(13);
+  doc.text('1. Grade 9 Grammar & Complexity Matrix Summary', 14, y);
+  y += 8;
+
+  const mastered = SKILL_ITEMS.filter(i => state.counts[i.id] > 0);
+  const needsWork = SKILL_ITEMS.filter(i => state.counts[i.id] === 0);
+
+  doc.setFontSize(10);
+  doc.setTextColor(19, 115, 51);
+  const goodLines = doc.splitTextToSize(
+    `What Was Good (${mastered.length}/10 demonstrated): ` +
+    (mastered.length ? mastered.map(m => `${m.name} (${state.counts[m.id]}x)`).join(', ') : 'No structures evaluated yet — complete a question and click Evaluate Answer!'),
+    182
+  );
+  doc.text(goodLines, 14, y);
+  y += goodLines.length * 5 + 4;
+
+  doc.setTextColor(197, 34, 31);
+  const workLines = doc.splitTextToSize(
+    `What Needs Work (${needsWork.length}/10 remaining): ` +
+    (needsWork.length ? needsWork.map(w => `${w.name} [e.g. ${w.ex}]`).join(', ') : 'All 10 Grade 9 structures demonstrated!'),
+    182
+  );
+  doc.text(workLines, 14, y);
+  y += workLines.length * 5 + 10;
+
+  doc.setTextColor(31, 31, 31);
+  doc.setFontSize(13);
+  doc.text(`2. Evaluated Responses (${state.historyLog.length})`, 14, y);
+  y += 8;
+
+  doc.setFontSize(9.5);
+  if (state.historyLog.length === 0) {
+    doc.text('No answers evaluated in this session yet.', 14, y);
+  } else {
+    state.historyLog.forEach((entry, idx) => {
+      if (y > 265) { doc.addPage(); y = 20; }
+      doc.setFont(undefined, 'bold');
+      const qLines = doc.splitTextToSize(`Q${idx + 1} (${entry.subtheme}): ${entry.question}`, 182);
+      doc.text(qLines, 14, y);
+      y += qLines.length * 4.5;
+
+      doc.setFont(undefined, 'normal');
+      const aLines = doc.splitTextToSize(`Answer (${entry.clauses} clauses | ${entry.band}): "${entry.answer}"`, 182);
+      doc.text(aLines, 14, y);
+      y += aLines.length * 4.5 + 5;
+    });
+  }
+
+  doc.save(`AQA_Spanish_Report_${user.replace(/\s+/g, '_')}.pdf`);
+  playSuccessChord();
+  showToast("📄 PDF Progress Report downloaded!");
+}
+
+// Initialize app
+renderSubthemeTabs();
+renderQuestion();
+renderTrackerAndBadges();
+updateTimerUI();
+</script>
+</body>
+</html>
